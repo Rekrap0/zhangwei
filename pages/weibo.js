@@ -34,6 +34,7 @@ export default function Weibo() {
   
   // 通关状态
   const [isGameCompleted, setIsGameCompleted] = useState(false);
+  const [eventYear, setEventYear] = useState(null);
   
   const broadcastChannelRef = useRef(null);
 
@@ -43,6 +44,7 @@ export default function Weibo() {
       router.replace('/');
       return;
     }
+    setEventYear(new Date(startDate).getFullYear() - 3);
     
     // 加载存储的账户信息
     if (typeof window !== 'undefined') {
@@ -539,7 +541,7 @@ export default function Weibo() {
                 
                 <p>
                   据了解，在查封过程中，现场发现多名被困员工，目前正在紧急抢救中。
-                  与此同时，警方正在对2023年至今参加"精准镇痛"活动的志愿者遗体进行DNA比对确认工作。
+                  与此同时，警方正在对{eventYear}年至今参加"精准镇痛"活动的志愿者遗体进行DNA比对确认工作。
                 </p>
                 
                 <div className="bg-gray-50 border-l-4 border-red-500 p-4 my-4">

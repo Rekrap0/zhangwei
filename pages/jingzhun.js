@@ -9,11 +9,14 @@ export default function Jingzhun() {
   const [showPopup, setShowPopup] = useState(true);
   const [showContent, setShowContent] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [eventYear, setEventYear] = useState(null);
 
   useEffect(() => {
     const { playerName, startDate } = getPlayerCookies();
     if (!playerName || !startDate) {
       router.replace('/?from=jingzhun');
+    } else {
+      setEventYear(new Date(startDate).getFullYear() - 3);
     }
   }, [router]);
 
@@ -88,7 +91,7 @@ export default function Jingzhun() {
             已结束
           </span>
           <span className="text-gray-500 text-sm ml-3">
-            招募时间：2023年3月 — 2023年8月
+            招募时间：{eventYear}年3月 — {eventYear}年8月
           </span>
         </div>
 
@@ -175,7 +178,7 @@ export default function Jingzhun() {
 
         {/* 底部 */}
         <div className="text-center text-gray-400 text-sm py-8">
-          <p>&copy; 2023 恒药新闻网 | 本页面仅供信息展示，相关活动已结束</p>
+          <p>&copy; {eventYear} 恒药新闻网 | 本页面仅供信息展示，相关活动已结束</p>
         </div>
       </main>
 

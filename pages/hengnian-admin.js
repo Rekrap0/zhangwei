@@ -54,7 +54,7 @@ export default function HengnianAdmin() {
       if (emailLower === LOCKED_EMAIL && password === LOCKED_PASSWORD) {
         setError('locked');
         setIsLoading(false);
-        setShowToast(true);
+        setTimeout(() => setShowToast(true), 3777);
         setTimeout(() => setShowToast(false), 7777);
 
         return;
@@ -193,7 +193,7 @@ export default function HengnianAdmin() {
       {/* Toast 通知 */}
       {showToast && (
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[200] bg-black/70 text-white text-sm px-6 py-3 rounded-lg pointer-events-none animate-fade-in">
-          既然林晓琳的账户被锁了，只能从其他员工的账号切入了。<br/>嗯……奇怪，为什么这个锁定提示有一些地方加粗了？也许可以利用一下？
+          既然林晓琳的账户被锁了，只能从其他员工的账号切入了。<br/>嗯……，这个锁定提示有一些地方加粗了？也许可以利用一下？
         </div>
       )}
       {/* 关于管理员账户弹窗 */}

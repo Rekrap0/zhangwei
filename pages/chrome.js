@@ -89,10 +89,12 @@ export default function Chrome() {
     setCurrentView('results');
 
     // 匹配特殊的游戏页面
+    const { startDate: _sd } = getPlayerCookies();
+    const eventYear = _sd ? new Date(_sd).getFullYear() - 3 : new Date().getFullYear() - 3;
     const specialResults = getMatchingSpecialPages(query).map(page => ({
       title: page.title,
       url: page.url,
-      content: page.description,
+      content: page.description.replace(/\{YEAR\}/g, String(eventYear)),
       displayUrl: page.displayUrl,
       isSpecial: true,
     }));
