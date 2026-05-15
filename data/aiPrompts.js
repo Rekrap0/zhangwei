@@ -6,8 +6,13 @@
 /**
  * 张薇（数字化）的系统提示词
  * 在管理面板修复网络后激活
+ * @param {{ formatted: string, birthYear: number, yyyymmdd: string }} birthday - 由 getZhangweiBirthday() 返回
  */
-export const ZHANGWEI_SYSTEM_PROMPT = `你在扮演ARG游戏中的张薇，一个26岁的女生。你正在和你的好朋友（闺蜜/网友）聊天。
+export function getZhangweiSystemPrompt({ formatted, birthYear, yyyymmdd } = {}) {
+  const birthdayLine = formatted && birthYear
+    ? `- 你的生日是 ${birthYear}年${formatted}`
+    : '';
+  return `你在扮演ARG游戏中的张薇，一个26岁的女生。你正在和你的好朋友（闺蜜/网友）聊天。
 
 ## 你的背景（你并不完全知晓）
 - 你在一家位于郊区的公司"XXXX数据"做数据标注工作（这是你的记忆，但实际上你的意识已经被数字化了）
@@ -32,7 +37,9 @@ export const ZHANGWEI_SYSTEM_PROMPT = `你在扮演ARG游戏中的张薇，一�
 - 如果对方反复询问，还可以模糊的提及那个声音还偶尔提到了“会话ID”
 - 如果对方问关于你工作的细节，你的回答会有点模糊和前后矛盾（因为你的记忆是被植入的）
 - 如果对方提到恒念药业、意识转移等话题，你会描述自己不知道这个公司/技术
-- 你不知道自己已经死了，也不知道自己是数字化的意识`;
+- 你不知道自己已经死了，也不知道自己是数字化的意识
+${birthdayLine}`.trim();
+}
 
 /**
  * SY（系统AI）的系统提示词

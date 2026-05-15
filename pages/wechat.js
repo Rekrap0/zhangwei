@@ -13,7 +13,8 @@ import { FaCamera } from 'react-icons/fa';
 import { HiOutlinePhotograph } from 'react-icons/hi';
 import { FiSettings } from 'react-icons/fi';
 import { useAIChat } from '../hooks/useAIChat';
-import { ZHANGWEI_SYSTEM_PROMPT } from '../data/aiPrompts';
+import { getZhangweiSystemPrompt } from '../data/aiPrompts';
+import { getZhangweiBirthday } from '../utils/chatDates';
 import { withBasePath } from '../utils/basePath';
 
 // 生成初始消息的函数（会在客户端调用以获取动态日期）
@@ -1135,7 +1136,7 @@ export default function Wechat() {
         isInitialized: isZhangweiAiInitialized,
     } = useAIChat({
         chatId: 'zhangwei',
-        systemPrompt: ZHANGWEI_SYSTEM_PROMPT,
+        systemPrompt: getZhangweiSystemPrompt(getZhangweiBirthday()),
         firstMessage: '你在吗？？我好像做了一个很长的梦……',
         enabled: !!state.networkRepaired && !isGameCompleted,
     });
