@@ -16,6 +16,7 @@ export default function StartScreen() {
     const [hasViewedNotice, setHasViewedNotice] = useState(false);
     const [nameError, setNameError] = useState('');
     const [isInAppBrowser, setIsInAppBrowser] = useState(false);
+    const [showServerSelector, setShowServerSelector] = useState(false);
 
     // 角色名黑名单，防止玩家使用与游戏角色重名的昵称
     const BLACKLISTED_NAMES = [
@@ -67,6 +68,18 @@ export default function StartScreen() {
         }
         setIsLoading(false);
     }, []);
+
+    // 检测是否从 /jingzhun 二维码跳转过来（无存档）
+    useEffect(() => {
+        if (router.isReady && router.query.from === 'jingzhun') {
+            const { playerName, startDate } = getPlayerCookies();
+            if (!playerName || !startDate) {
+                setShowServerSelector(true);
+            }
+            // 清除 URL 中的 query 参数，避免刷新后重复弹出
+            router.replace('/', undefined, { shallow: true });
+        }
+    }, [router.isReady, router.query.from]);
 
     // 开始/继续游戏
     const handleStartGame = () => {
@@ -389,6 +402,38 @@ export default function StartScreen() {
                     </div>
                 )
             }
+
+            {/* 服务器选择弹窗（从二维码跳转无存档时显示） */}
+            {showServerSelector && (
+                <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
+                    <div className="bg-gray-800 border border-gray-700 rounded-xl p-8 max-w-md w-full mx-4 shadow-2xl">
+                        <h2 className="text-xl font-bold text-white mb-2">请选择刚刚所在的服务器</h2>
+                        <p className="text-gray-400 text-sm mb-6">
+                            注：如果你刚刚是在 Vercel（此服务器）上进行游玩的，请确保您使用的是同一浏览器
+                        </p>
+                        <div className="flex flex-col gap-3">
+                            <a
+                                href="https://kaixinmoyu.com/Rekrap0/zhangwei/jingzhun"
+                                className="px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-center font-medium"
+                            >
+                                盏灯
+                            </a>
+                            <a
+                                href="https://zhangwei.songjiangye2021.workers.dev/jingzhun"
+                                className="px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-center font-medium"
+                            >
+                                Cloudflare
+                            </a>
+                            <button
+                                onClick={() => setShowServerSelector(false)}
+                                className="px-4 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors text-center font-medium"
+                            >
+                                取消
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* 清空进度确认弹窗 */}
             {

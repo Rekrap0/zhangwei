@@ -13,7 +13,7 @@ export default function Jingzhun() {
   useEffect(() => {
     const { playerName, startDate } = getPlayerCookies();
     if (!playerName || !startDate) {
-      router.replace('/');
+      router.replace('/?from=jingzhun');
     }
   }, [router]);
 
