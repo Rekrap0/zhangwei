@@ -87,6 +87,7 @@ export default function About() {
                     <div className="space-y-3">
                         <div className="bg-white/5 border border-white/10 rounded-xl p-5">
                             <h3 className="text-white font-medium mb-1">搜索 API</h3>
+                            <p className="text-gray-400 text-sm mb-2">为游戏内 Googol 提供搜索网页的能力。</p>
                             <p className="text-green-400 font-medium">Geekflare</p>
                             <p className="text-gray-400 text-sm mb-2">使用 Geekflare Search API 提供游戏内浏览器的网页搜索功能。</p>
                             <a
