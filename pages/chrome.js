@@ -35,6 +35,7 @@ const SEARCH_BLACKLIST = [
 export default function Chrome() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
+  const [resultQuery, setResultQuery] = useState('');
   const [searchResults, setSearchResults] = useState(null);
   const [isSearching, setIsSearching] = useState(false);
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'results'
@@ -85,6 +86,7 @@ export default function Chrome() {
   const performSearch = async (query) => {
     if (!query.trim()) return;
 
+    setResultQuery(query);
     setIsSearching(true);
     setCurrentView('results');
 
@@ -350,7 +352,7 @@ export default function Chrome() {
         ) : searchResults ? (
           <div className="py-12 text-gray-500">
             <p className="text-lg mb-2">
-              找不到和 <strong className="text-gray-700">&ldquo;{searchQuery}&rdquo;</strong> 相关的结果
+              找不到和 <strong className="text-gray-700">&ldquo;{resultQuery}&rdquo;</strong> 相关的结果
             </p>
             <p className="text-sm">
               建议：
