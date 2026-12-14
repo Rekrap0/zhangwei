@@ -41,9 +41,11 @@ pnpm start
 
 ```env
 MOONSHOT_API_KEY=你的_Moonshot_API_密钥
+GEEKFLARE_API_KEY=你的_Geekflare_API_密钥
 ```
 
 可在 [Moonshot 开放平台](https://platform.moonshot.cn/) 申请 API Key。
+搜索使用 [Geekflare Search API](https://docs.geekflare.com/guides/search)，未配置密钥或额度耗尽时只显示游戏内置结果。
 
 ## 项目结构
 

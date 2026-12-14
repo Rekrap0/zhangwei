@@ -135,9 +135,13 @@ export default function Chrome() {
   // 提交搜索
   const handleSearch = (e) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      performSearch(searchQuery);
-      router.push(`/chrome?q=${encodeURIComponent(searchQuery)}`, undefined, { shallow: true });
+    const query = searchQuery.trim();
+    if (query) {
+      if (router.query.q === query) {
+        performSearch(query);
+      } else {
+        router.push(`/chrome?q=${encodeURIComponent(query)}`, undefined, { shallow: true });
+      }
     }
   };
 
