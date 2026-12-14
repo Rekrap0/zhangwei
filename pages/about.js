@@ -87,8 +87,8 @@ export default function About() {
                     <div className="space-y-3">
                         <div className="bg-white/5 border border-white/10 rounded-xl p-5">
                             <h3 className="text-white font-medium mb-1">搜索 API</h3>
+                            <p className="text-green-400 font-medium">Geekflare</p>
                             <p className="text-gray-400 text-sm mb-2">使用 Geekflare Search API 提供游戏内浏览器的网页搜索功能。</p>
-                            <p className="text-gray-400 text-sm mb-2">免费额度为每月 500 credits（约 250 次搜索）；额度用尽或未配置 API 密钥时，仅显示游戏内置结果。</p>
                             <a
                                 href="https://docs.geekflare.com/guides/search"
                                 target="_blank"
@@ -102,7 +102,7 @@ export default function About() {
                             <h3 className="text-white font-medium mb-1">LLM 提供商</h3>
                             <p className="text-gray-400 text-sm mb-2">为游戏内 AI 角色提供回复能力</p>
 
-                            <p className="text-green-400 font-medium">Moonshot</p>
+                            <p className="text-green-400 font-medium">月之暗面 Moonshot</p>
                             <p className="text-gray-400">对话模型：<code className="text-gray-300 bg-white/10 px-2 py-0.5 rounded text-xs inline">moonshotai/kimi-k2-instruct-0905</code></p>
                             <p className="text-gray-400">总结模型：<code className="text-gray-300 bg-white/10 px-2 py-0.5 rounded text-xs inline">moonshotai/moonshot-v1-8k</code></p>
                         </div>
