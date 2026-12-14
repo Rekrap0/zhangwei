@@ -355,7 +355,7 @@ export default function StartScreen() {
                     </div>
                 </div>
                 <div className="text-center text-gray-600 text-xs pt-4 border-t border-white/5">
-                    © {new Date().getFullYear()} Jiangye
+                    Copyright © {new Date().getFullYear()} Jiangye. All rights reserved.
                 </div>
             </div>
 
