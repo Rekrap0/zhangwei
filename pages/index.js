@@ -195,6 +195,11 @@ export default function StartScreen() {
             )}
 
             {/* 背景效果 */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 scale-105 bg-cover bg-center blur-lg brightness-50"
+                style={{ backgroundImage: `url(${withBasePath('/cover_bg.jpeg')})` }}
+            />
             <div className="absolute inset-0 opacity-5" style={{ backgroundImage: `url(${withBasePath('/grid.svg')})` }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
@@ -203,7 +208,7 @@ export default function StartScreen() {
                 {/* 游戏标题 */}
                 <div className="text-center">
                     <section className='p-5'>
-                        <h1 className="text-4xl font-bold text-white mb-4 tracking-wider">
+                        <h1 className="text-4xl font-bold text-white mb-4 tracking-wider" style={{fontFamily:"LXGW WenKai"}}>
                             张薇失联事件
                         </h1>
                     </section>
